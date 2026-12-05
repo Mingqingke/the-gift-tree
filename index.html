@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+    <title>THE GIFT TREE · A Christmas Gift Made Just for You</title>
+    <meta name="description" content="A Little Wonder in Winter." />
+    <meta name="theme-color" content="#07110f" />
+    <meta property="og:title" content="THE GIFT TREE" />
+    <meta property="og:description" content="A Christmas Gift Made Just for You." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-DcVmmrme.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dht_KZMO.css">
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <div class="loader-mark">THE GIFT TREE</div>
+        <div class="loader-bar"><i></i></div>
+        <div class="loader-sub">A Little Wonder in Winter.</div>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" data-no-drag>
+        <span class="brand-dot"></span>
+        <span class="brand-text">THE GIFT TREE</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="btn-sound" class="icon-btn" aria-label="开启声音" aria-pressed="false" data-no-drag>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z"/><path class="wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+        </button>
+        <button id="btn-save" class="icon-btn" aria-label="保存此刻" data-no-drag>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h3l1.4-2h6.2l1.4 2h3v11h-15z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <button id="skip" class="skip">跳过开场<span>SKIP</span></button>
+
+    <main id="scroll">
+      <section class="panel panel-hero" data-cam="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE WONDER IN WINTER</p>
+          <h1 class="hero-title">A Christmas Gift<br />Made Just for You.</h1>
+          <p class="hero-for">FOR <b>何蕊棋</b></p>
+        </div>
+        <div class="scroll-hint"><span></span>SCROLL</div>
+      </section>
+
+      <section class="panel panel-world" data-cam="explore">
+        <div class="side-note">
+          <p class="kicker">YOUR LITTLE WORLD</p>
+          <p class="line">这棵树里<br />藏着你的照片</p>
+          <p class="tiny">拖动旋转 · 双指缩放 · 点击相片</p>
+        </div>
+      </section>
+
+      <section class="panel panel-moments" data-cam="moments">
+        <div class="panel-head">
+          <p class="kicker">LITTLE MOMENTS</p>
+          <h2>点开每一张<br class="only-m" /> 会看到更多</h2>
+        </div>
+        <div class="gallery" id="gallery" role="list" data-no-drag></div>
+        <div class="gallery-hint">左右滑动</div>
+      </section>
+
+      <section class="panel panel-gifts" data-cam="gifts">
+        <div class="panel-head">
+          <p class="kicker">OPEN YOUR GIFT</p>
+          <h2>选一个 慢慢打开</h2>
+          <p class="tiny">树下有 {n} 份礼物 每一份都不一样</p>
+        </div>
+        <div class="gift-row" id="gift-row" data-no-drag></div>
+      </section>
+
+      <section class="panel panel-letter" data-cam="letter">
+        <div class="panel-head center">
+          <p class="kicker">A LETTER FOR YOU</p>
+          <h2>一封写给你的信</h2>
+          <button id="btn-letter" class="ghost-btn" data-no-drag>OPEN THE LETTER</button>
+        </div>
+      </section>
+
+      <section class="panel panel-finale" data-cam="finale">
+        <div class="finale-copy">
+          <p class="kicker">MERRY CHRISTMAS</p>
+          <h2 class="finale-name">Merry Christmas, 蕊棋</h2>
+          <p class="finale-line">May every little moment bring you happiness.</p>
+          <p class="finale-zh">雪落安暖 顺问冬安</p>
+          <p class="finale-made">Made with love, just for you.</p>
+          <p class="finale-sign">— 明青柯</p>
+          <div class="finale-actions">
+            <button id="btn-replay" class="ghost-btn" data-no-drag>REPLAY THE MAGIC</button>
+            <button id="btn-save2" class="ghost-btn quiet" data-no-drag>SAVE MOMENT</button>
+          </div>
+        </div>
+        <p class="foot">THE GIFT TREE · 2026</p>
+      </section>
+    </main>
+
+    <nav class="dock" data-no-drag>
+      <button class="dock-btn is-on" data-state="tree">TREE</button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn" data-state="scatter">SCATTER</button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn" data-zoom="in" aria-label="放大">+</button>
+      <button class="dock-btn" data-zoom="out" aria-label="缩小">−</button>
+    </nav>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="lb-close" data-close aria-label="关闭">✕</button>
+      <div class="lb-inner">
+        <img id="lb-img" alt="" />
+        <div class="lb-cap">
+          <p id="lb-title"></p>
+          <p id="lb-sub"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="card" class="card" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="card-close" data-close aria-label="关闭">✕</button>
+      <div class="card-paper">
+        <p id="card-kicker" class="card-kicker"></p>
+        <h3 id="card-title"></h3>
+        <div id="card-body" class="card-body"></div>
+        <p id="card-sign" class="card-sign"></p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+  </body>
+</html>
