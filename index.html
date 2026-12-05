@@ -10,8 +10,8 @@
     <meta property="og:title" content="THE GIFT TREE" />
     <meta property="og:description" content="A Christmas Gift Made Just for You." />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-44Yeq1xP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dht_KZMO.css">
+    <script type="module" crossorigin src="./assets/index-BuVndpFl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJ_Q9Jxd.css">
   </head>
   <body>
     <canvas id="gl" aria-hidden="true"></canvas>
@@ -55,25 +55,25 @@
       <section class="panel panel-world" data-cam="explore">
         <div class="side-note">
           <p class="kicker">YOUR LITTLE WORLD</p>
-          <p class="line">这棵树里<br />藏着你的照片</p>
-          <p class="tiny">拖动旋转 · 双指缩放 · 点击相片</p>
+          <p class="line">这棵树里，<br />藏着一些属于你的瞬间。</p>
+          <p class="tiny">拖动旋转 · 双指缩放 · 点一点树上的相片与礼物</p>
         </div>
       </section>
 
       <section class="panel panel-moments" data-cam="moments">
         <div class="panel-head">
           <p class="kicker">LITTLE MOMENTS</p>
-          <h2>点开每一张<br class="only-m" /> 会看到更多</h2>
+          <h2>每一张照片，<br class="only-m" />都留住了一点值得珍藏的时光。</h2>
         </div>
         <div class="gallery" id="gallery" role="list" data-no-drag></div>
-        <div class="gallery-hint">左右滑动</div>
+        <div class="gallery-hint">轻点照片 镜头会带你回到树上</div>
       </section>
 
       <section class="panel panel-gifts" data-cam="gifts">
         <div class="panel-head">
           <p class="kicker">OPEN YOUR GIFT</p>
-          <h2>选一个 慢慢打开</h2>
-          <p class="tiny">树下有 {n} 份礼物 每一份都不一样</p>
+          <h2>树下有几份小小心意，<br />慢慢打开看看。</h2>
+          <p class="tiny">也可以直接点树下的礼物盒</p>
         </div>
         <div class="gift-row" id="gift-row" data-no-drag></div>
       </section>
@@ -91,9 +91,9 @@
           <p class="kicker">MERRY CHRISTMAS</p>
           <h2 class="finale-name">Merry Christmas, 蕊棋</h2>
           <p class="finale-line">May every little moment bring you happiness.</p>
-          <p class="finale-zh">雪落安暖 顺问冬安</p>
+          <p class="finale-zh">雪落安暖，顺问冬安。</p>
           <p class="finale-made">Made with love, just for you.</p>
-          <p class="finale-sign">— 明青柯</p>
+          <p class="finale-sign">— Linux</p>
           <div class="finale-actions">
             <button id="btn-replay" class="ghost-btn" data-no-drag>REPLAY THE MAGIC</button>
             <button id="btn-save2" class="ghost-btn quiet" data-no-drag>SAVE MOMENT</button>
@@ -112,25 +112,40 @@
       <button class="dock-btn" data-zoom="out" aria-label="缩小">−</button>
     </nav>
 
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-      <button class="lb-close" data-close aria-label="关闭">✕</button>
-      <div class="lb-inner">
-        <img id="lb-img" alt="" />
-        <div class="lb-cap">
-          <p id="lb-title"></p>
-          <p id="lb-sub"></p>
-        </div>
+    <!-- 统一特写文字层 -->
+    <div id="focus" class="focus" aria-hidden="true">
+      <div class="focus-head">
+        <p class="f-kicker"></p>
+        <h3 class="f-title"></h3>
+        <p class="f-sub"></p>
       </div>
+      <div class="focus-nav">
+        <button class="f-prev" aria-label="上一张">‹</button>
+        <span class="f-count"></span>
+        <button class="f-next" aria-label="下一张">›</button>
+      </div>
+      <button class="f-close" aria-label="关闭">✕</button>
+      <p class="f-tip">← 左右轻扫切换 →</p>
     </div>
 
-    <div id="card" class="card" role="dialog" aria-modal="true" aria-hidden="true">
-      <button class="card-close" data-close aria-label="关闭">✕</button>
-      <div class="card-paper">
-        <p id="card-kicker" class="card-kicker"></p>
-        <h3 id="card-title"></h3>
-        <div id="card-body" class="card-body"></div>
-        <p id="card-sign" class="card-sign"></p>
+    <!-- 信件纸面 -->
+    <div id="letter-panel" class="letter-panel" aria-hidden="true">
+      <div class="lp-paper">
+        <p class="lp-to"><span>To:</span><b></b></p>
+        <div class="lp-body"></div>
+        <p class="lp-sign"></p>
       </div>
+      <button class="lp-close" aria-label="关闭">✕</button>
+    </div>
+
+    <!-- 无 WebGL 时的照片兜底视图 -->
+    <div id="flat-photo" class="flat-photo" aria-hidden="true">
+      <img alt="" />
+      <div class="fp-cap">
+        <p class="fp-title"></p>
+        <p class="fp-sub"></p>
+      </div>
+      <button class="fp-close" aria-label="关闭">✕</button>
     </div>
 
     <div id="toast" class="toast" aria-live="polite"></div>
